@@ -1,1 +1,40 @@
-{ "$schema":"https://json-schema.org/draft/2020-12/schema", "title":"SirGraph", "type":"object" }
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plainspec.dev/schema/1.0/sir.schema.json",
+  "title": "SirGraph",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+          "kind": {
+            "type": "string",
+            "enum": ["Outcome","Persona","Journey","Intent","Interaction","Feature","Acceptance","EdgeCase","Integration","SecretIntent","Policy","Term","Risk","Decision","Guardrail"]
+          },
+          "title": { "type": "string" },
+          "data": { "type": "object", "additionalProperties": true }
+        },
+        "required": ["id","kind"],
+        "additionalProperties": true
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "relation": { "type": "string" }
+        },
+        "required": ["from","to","relation"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["nodes","edges"],
+  "additionalProperties": false
+}

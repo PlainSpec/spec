@@ -1,1 +1,50 @@
-{ "$schema":"https://json-schema.org/draft/2020-12/schema", "title":"ReleaseManifest", "type":"object" }
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plainspec.dev/schema/1.0/release.schema.json",
+  "title": "ReleaseManifest",
+  "type": "object",
+  "properties": {
+    "spec_version": { "type": "string" },
+    "compiler_version": { "type": "string" },
+    "stack_id": { "type": "string", "enum": ["static","serverless","k8s"] },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,32}$" },
+          "artifact": { "type": "string" },
+          "image": { "type": "string" },
+          "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+        },
+        "required": ["name","digest"],
+        "oneOf": [
+          { "required": ["artifact"] },
+          { "required": ["image"] }
+        ],
+        "additionalProperties": true
+      }
+    },
+    "environments": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "secrets_required": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string", "pattern": "^SEC-[A-Z0-9-]+$" }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "properties": {
+        "performance": { "type": "string", "enum": ["PASS","FAIL","SKIP"] },
+        "accessibility": { "type": "string", "enum": ["PASS","FAIL","SKIP"] },
+        "security": { "type": "string", "enum": ["PASS","FAIL","SKIP"] }
+      },
+      "required": ["performance","accessibility","security"],
+      "additionalProperties": false
+    },
+    "trace_index": { "type": "string" }
+  },
+  "required": ["spec_version","compiler_version","stack_id","services","environments","gates","trace_index"],
+  "additionalProperties": true
+}

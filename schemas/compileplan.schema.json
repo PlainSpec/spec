@@ -1,1 +1,12 @@
-{ "$schema":"https://json-schema.org/draft/2020-12/schema", "title":"CompilePlan", "type":"object" }
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plainspec.dev/schema/1.0/compileplan.schema.json",
+  "title": "CompilePlan",
+  "type": "object",
+  "properties": {
+    "stackId": { "type": "string", "enum": ["static","serverless","k8s"] },
+    "steps": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  },
+  "required": ["stackId","steps"],
+  "additionalProperties": false
+}

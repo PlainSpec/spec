@@ -1,1 +1,38 @@
-{ "$schema":"https://json-schema.org/draft/2020-12/schema", "title":"ProjectManifest", "type":"object" }
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plainspec.dev/schema/1.0/projectmanifest.schema.json",
+  "title": "ProjectManifest",
+  "type": "object",
+  "properties": {
+    "spec_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "generator_version": { "type": "string" },
+    "profile": { "type": "string", "enum": ["simple", "enterprise"] },
+    "environments": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["dev","staging","prod"] },
+      "minItems": 1
+    },
+    "policies": {
+      "type": "object",
+      "properties": {
+        "packs": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+@[0-9]+\\.[0-9]+$" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "integrations": { "type": "object", "additionalProperties": { "type": "string" } },
+    "features": {
+      "type": "object",
+      "properties": {
+        "allow": { "type": "array", "items": { "type": "string" } },
+        "deny": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "stack_policy": { "type": "object", "additionalProperties": true }
+  },
+  "required": ["spec_version"],
+  "additionalProperties": true
+}

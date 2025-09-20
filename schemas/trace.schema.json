@@ -1,1 +1,22 @@
-{ "$schema":"https://json-schema.org/draft/2020-12/schema", "title":"TraceIndex", "type":"object" }
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://plainspec.dev/schema/1.0/trace.schema.json",
+  "title": "TraceIndex",
+  "type": "object",
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "inputIds": { "type": "array", "items": { "type": "string" } },
+          "outputPath": { "type": "string" }
+        },
+        "required": ["inputIds","outputPath"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["entries"],
+  "additionalProperties": false
+}
